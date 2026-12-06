@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo.launch, docker/run_demo.bash, docker/evaluate.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: bundled (Stage worlds + draw.io prior graphs in world/)
 demo: headless Stage (Xvfb, speedup 2) + Karto (authors' navigation_2d fork) + SLAM-aware planner exploring map3 (paper Env. 1) to completion; evaluator prints explored area, path length, APE vs ground truth, pose-graph size/degree/D-opt
 run_command: docker build --network=host -t osrr/bairuofei__graph-based_slam-aware_exploration:demo . && docker run --rm --name osrr_slamaware -e ROS_MASTER_URI=http://localhost:11455 osrr/bairuofei__graph-based_slam-aware_exploration:demo
 result: partial
-result_detail: map3 explored to completion by both methods (1 run each): SLAM-aware 1425 s, 575 m, APE RMSE 0.33 m, 1023 poses, k=4.53 vs frontier 1047 s, 467 m, APE 0.20 m, 665 poses, k=3.31; paper Env.1 Ours 1263 s, 489 m, APE 0.20+-0.07 / Frontier 933 s, 405 m, APE 0.28+-0.13; lower APE of the SLAM-aware method not reproduced in this single run
+result_detail: "map3 explored to completion by both methods (1 run each): SLAM-aware 1425 s, 575 m, APE RMSE 0.33 m, 1023 poses, k=4.53 vs frontier 1047 s, 467 m, APE 0.20 m, 665 poses, k=3.31; paper Env.1 Ours 1263 s, 489 m, APE 0.20+-0.07 / Frontier 933 s, 405 m, APE 0.28+-0.13; lower APE of the SLAM-aware method not reproduced in this single run"
 fixes: authors' navigation_2d fork cloned (pinned 96b3e1f) and cpp_solver messages generated first (nav2d_karto includes cpp_solver/PoseGraph.h without a build dependency); pyconcorde pinned to the old pyconcorde-subprocess branch (run_concorde API) + Concorde executable from Waterloo; stageros -g ignores speedup (free-runs ~25x) -> Stage GUI under Xvfb with world copy 'speedup 2'; MPLBACKEND=Agg (no tkinter); nav2d_karto patched in-image to publish slam_pose_graph from sendMap() (navigator getMap calls reset the wall-clock timer so the pose graph was never sent); map_update_rate scaled by 1/speedup; hard-coded /home/ruofei/... pickle dir created; headless launch without RViz/rqt
 image_size: 3.0 GB
 build_minutes: 4
 work_minutes: 85
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
