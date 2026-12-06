@@ -113,7 +113,8 @@ returns a tour.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2024/repos/bairuofei__Graph-Based_SLAM-Aware_Exploration
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/bairuofei__Graph-Based_SLAM-Aware_Exploration.git
+cd bairuofei__Graph-Based_SLAM-Aware_Exploration
 docker build --network=host -t osrr/bairuofei__graph-based_slam-aware_exploration:demo .
 docker run --rm --name osrr_slamaware -e ROS_MASTER_URI=http://localhost:11455 \
     -v $PWD/out:/ws/src/cpp_solver/results osrr/bairuofei__graph-based_slam-aware_exploration:demo
